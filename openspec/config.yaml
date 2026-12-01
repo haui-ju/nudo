@@ -1,0 +1,41 @@
+schema: spec-driven
+
+context: |
+  Artefactos (proposal, specs, design, tasks) en español de Perú. Moneda: soles (S/).
+  Repo independiente de la app Nudo (github.com/haui-ju/nudo). Expo (React Native) + TypeScript + Expo Router, solo Android.
+  Carpetas: frontend/ (app), backend/ y database/ (vacíos hasta el MVP3), docs/, openspec/.
+  Documentos: docs/nudo.md (producto, manda sobre las specs), docs/solucion.md (técnica y módulos),
+  docs/diseno.md (toda UI se valida contra él), docs/codigo-limpio.md (obligatorio en todo el código), docs/mvps.md (plan).
+  Si un change cambia una regla de producto, primero se actualiza docs/nudo.md.
+  Un solo change abierto a la vez. Orden por módulo: contrato -> mock -> capa real -> reconectar.
+  Todo el código en inglés; texto de usuario en español de Perú en un diccionario strings por módulo.
+  Stack: NativeWind + React Native Reusables, TanStack Query, Zustand, React Hook Form + Zod. Módulos con core/{services,queries,types}.
+  Cada módulo es una caja negra con una sola puerta (index.ts); se habla por contratos.
+  Nunca copiar datos personales (DNI, dirección, teléfono, correo, nombres reales). Muestras de notificaciones anonimizadas.
+  Cifras externas (tasas, límites de Android, precios) se verifican en fuente actual o se marcan "a verificar".
+
+rules:
+  proposal:
+    - Indicar siempre qué queda fuera de alcance
+    - Nombrar el MVP de docs/mvps.md que implementa
+    - Si contradice docs/nudo.md o docs/mvps.md, decirlo explícitamente en vez de cambiarlo en silencio
+  specs:
+    - Requisitos con escenarios verificables (dado / cuando / entonces), montos en S/
+  design:
+    - Decisiones abiertas con opciones y recomendación; lo no verificado se marca "a verificar"
+    - Mostrar la interfaz pública de cada módulo tocado (qué expone y qué usa) según docs/solucion.md
+  tasks:
+    - Máximo ~15 tareas; si pasa, partir el change
+    - Cada tarea se puede probar sola; incluir las pruebas en la misma tarea
+    - Cumplir docs/codigo-limpio.md (sin comentarios, diccionarios en vez de if/switch, cajas negras)
+
+operations:
+  apply:
+    guidance:
+      - No ejecutar git (commit, push, ramas) salvo orden expresa de Fer en ese momento
+      - Leer docs/codigo-limpio.md antes de escribir código y comprobarlo al terminar cada tarea
+      - Mantener el orden mock -> real; no saltar a SQLite antes del change de persistencia
+  archive:
+    guidance:
+      - Resumir qué cambió en las specs y si docs/nudo.md o docs/mvps.md necesitan actualizarse
+      - No ejecutar git: Fer hace el commit

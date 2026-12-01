@@ -1,0 +1,14 @@
+node_modules/
+.expo/
+dist/
+build/
+android/
+ios/
+*.apk
+*.aab
+.env
+.env.*
+.DS_Store
+
+# Third-party design reference (not ours to publish)
+docs/referencias/desing/
